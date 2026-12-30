@@ -16,7 +16,7 @@ export default async function Setup() {
         <label>Your name<input name="name" required autoComplete="name" /></label>
         <label>Email<input name="email" type="email" required autoComplete="username" /></label>
         <label>Password <small>at least 10 characters</small><input name="password" type="password" required minLength={10} autoComplete="new-password" /></label>
-        <button className="btn btn-teal">Create account</button>
+        <button className="btn btn-main">Create account</button>
       </ActionForm>
     </div>
   )

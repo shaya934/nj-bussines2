@@ -10,7 +10,7 @@ export default async function Reset({ params }: { params: Promise<{ token: strin
       <ActionForm action={resetPassword} className="form panel">
         <input type="hidden" name="token" value={(await params).token} />
         <label>New password <small>at least 10 characters</small><input name="password" type="password" required minLength={10} autoComplete="new-password" /></label>
-        <button className="btn btn-teal">Save password</button>
+        <button className="btn btn-main">Save password</button>
       </ActionForm>
     </div>
   )

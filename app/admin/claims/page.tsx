@@ -27,7 +27,7 @@ export default async function Claims() {
           <ActionForm action={decideClaim}>
             <input type="hidden" name="claim" value={c.id} />
             <div className="row">
-              <button className="btn btn-teal btn-small" name="intent" value="approve" data-confirm={`Give ${c.who_email} control of ${c.name}?`}>Approve</button>
+              <button className="btn btn-main btn-small" name="intent" value="approve" data-confirm={`Give ${c.who_email} control of ${c.name}?`}>Approve</button>
               <button className="btn btn-bad btn-small" name="intent" value="reject" data-confirm="Reject this claim?">Reject</button>
             </div>
           </ActionForm>

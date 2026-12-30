@@ -15,7 +15,7 @@ export default async function Categories() {
       <section className="panel">
         <h2>Add a category</h2>
         <ActionForm action={saveCategory} className="form inline-form" clear>
-          <input name="name" required placeholder="Category name" aria-label="Category name" /><Icons /><button className="btn btn-teal">Add</button>
+          <input name="name" required placeholder="Category name" aria-label="Category name" /><Icons /><button className="btn btn-main">Add</button>
         </ActionForm>
       </section>
       <section className="panel">

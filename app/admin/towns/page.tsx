@@ -15,7 +15,7 @@ export default async function Towns() {
         <ActionForm action={saveTown} className="form inline-form" clear>
           <input name="name" required placeholder="Town name" aria-label="Town name" />
           <select name="county" required aria-label="County" defaultValue=""><option value="" disabled>County</option>{counties.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
-          <button className="btn btn-teal">Add</button>
+          <button className="btn btn-main">Add</button>
         </ActionForm>
       </section>
       {byCounty(towns).map(([county, list]) => (

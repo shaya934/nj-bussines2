@@ -22,7 +22,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       {pending.map((p) => <p className="note" key={p.claim_code}>Your claim for {p.name} is not finished. <Link href={'/claim/' + p.claim_code}>Continue verification</Link></p>)}
       {!mine.length && !pending.length && <p className="lede">You have no listings yet. <Link href="/claim">Claim your business</Link> to get started.</p>}
       <div className="grid">
-        {mine.map((b) => <div key={b.id}><BusinessCard b={b} /><Link className="btn btn-teal" style={{ marginTop: 10, width: '100%' }} href={'/dashboard/' + b.id}>Manage</Link></div>)}
+        {mine.map((b) => <div key={b.id}><BusinessCard b={b} /><Link className="btn btn-main" style={{ marginTop: 10, width: '100%' }} href={'/dashboard/' + b.id}>Manage</Link></div>)}
       </div>
       <PasswordPanel />
     </div>

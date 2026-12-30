@@ -4,7 +4,7 @@ import { DAYS, SOCIALS, type DayHours } from '@/lib/util'
 import { ActionForm } from './client'
 import { byCounty } from './ui'
 
-const ACCENTS = [['navy', 'Navy'], ['teal', 'Teal'], ['slate', 'Slate'], ['forest', 'Forest'], ['plum', 'Plum'], ['brick', 'Brick']]
+const ACCENTS = [['blue', 'Blue'], ['teal', 'Teal'], ['orange', 'Orange'], ['green', 'Green'], ['pink', 'Pink'], ['red', 'Red']]
 const mode = (d?: DayHours) => (!d ? '' : d.closed ? 'closed' : d.allDay ? 'all' : 'open')
 
 export function BusinessForm({ b, towns, categories, admin }: { b?: Row; towns: Row[]; categories: Row[]; admin: boolean }) {
@@ -90,7 +90,7 @@ export function BusinessForm({ b, towns, categories, admin }: { b?: Row; towns: 
         <section className="panel">
           <h2>Page appearance and search engines</h2>
           <div className="cols">
-            <label>Page color<select name="accent" defaultValue={b?.accent ?? 'navy'}>{ACCENTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
+            <label>Page color<select name="accent" defaultValue={b?.accent ?? 'blue'}>{ACCENTS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></label>
             <label>Page address <small>{b ? 'changing it breaks old links' : 'leave empty to create it'}</small><input name="slug" defaultValue={b?.slug} placeholder="abc-plumbing-lakewood" /></label>
           </div>
           <label>Search title <small>leave empty to use the name, category and town</small><input name="seo_title" maxLength={120} defaultValue={b?.seo_title} /></label>
@@ -100,15 +100,15 @@ export function BusinessForm({ b, towns, categories, admin }: { b?: Row; towns: 
       )}
 
       <div className="savebar">
-        {!admin ? <button className="btn btn-teal">Save changes</button>
+        {!admin ? <button className="btn btn-main">Save changes</button>
           : b?.published ? (
             <>
-              <button className="btn btn-teal" name="intent" value="save">Save changes</button>
+              <button className="btn btn-main" name="intent" value="save">Save changes</button>
               <button className="btn btn-line" name="intent" value="draft">Unpublish</button>
             </>
           ) : (
             <>
-              <button className="btn btn-teal" name="intent" value="publish">Publish listing</button>
+              <button className="btn btn-main" name="intent" value="publish">Publish listing</button>
               <button className="btn btn-line" name="intent" value="draft">Save as draft</button>
             </>
           )}

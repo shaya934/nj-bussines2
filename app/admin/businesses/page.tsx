@@ -14,7 +14,7 @@ export default async function Businesses({ searchParams }: { searchParams: Promi
     <>
       <div className="spread">
         <h1>Businesses</h1>
-        <div className="row"><a className="btn btn-line" href="/admin/export">Export CSV</a><Link className="btn btn-teal" href="/admin/businesses/new">Add new business</Link></div>
+        <div className="row"><a className="btn btn-line" href="/admin/export">Export CSV</a><Link className="btn btn-main" href="/admin/businesses/new">Add new business</Link></div>
       </div>
       <form className="filters" key={JSON.stringify(f)}>
         <input name="q" type="search" placeholder="Name, phone, email or town" aria-label="Search" defaultValue={f.q} style={{ flexBasis: 240 }} />
@@ -36,7 +36,7 @@ export default async function Businesses({ searchParams }: { searchParams: Promi
                 <tr key={b.id}>
                   <td><Link href={'/admin/businesses/' + b.id}>{b.name}</Link><small>{[b.town, b.categories[0]?.name].filter(Boolean).join(' · ')}</small></td>
                   <td>{b.phone && fmtPhone(b.phone)}<small>{b.email}</small></td>
-                  <td><span className={b.published ? 'badge badge-teal' : 'badge'}>{b.published ? 'Published' : 'Draft'}</span></td>
+                  <td><span className={b.published ? 'badge badge-main' : 'badge'}>{b.published ? 'Published' : 'Draft'}</span></td>
                   <td><ClaimBadge s={b.claim_status} /></td>
                   <td><OutreachBadge s={b.outreach_status} /></td>
                 </tr>

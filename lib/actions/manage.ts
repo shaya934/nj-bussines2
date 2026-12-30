@@ -10,7 +10,7 @@ import { ACTIVITY_TYPES, DAYS, OUTREACH_STATUS, SERVICES, SITE_URL, SOCIALS, slu
 const str = (fd: FormData, k: string, max = 200) => String(fd.get(k) ?? '').trim().slice(0, max)
 const lines = (fd: FormData, k: string) => [...new Set(str(fd, k, 6000).split(/\r?\n/).map((s) => s.trim().slice(0, 120)).filter(Boolean))].slice(0, 60)
 const refresh = () => revalidatePath('/', 'layout')
-const ACCENTS = ['navy', 'teal', 'slate', 'forest', 'plum', 'brick']
+const ACCENTS = ['blue', 'teal', 'orange', 'green', 'pink', 'red']
 
 class Invalid extends Error {}
 
@@ -84,7 +84,7 @@ export async function saveBusiness(_: State, fd: FormData): Promise<State> {
       if (intent === 'draft') published = false
       f.published = published
       f.featured = !!fd.get('featured')
-      f.accent = ACCENTS.includes(str(fd, 'accent')) ? str(fd, 'accent') : 'navy'
+      f.accent = ACCENTS.includes(str(fd, 'accent')) ? str(fd, 'accent') : 'blue'
       f.seo_title = str(fd, 'seo_title', 120)
       f.seo_description = str(fd, 'seo_description', 300)
       if (published && !old?.published_at) f.published_at = new Date()

@@ -29,7 +29,7 @@ const SCHEMA = [
     town_id int REFERENCES towns,
     services jsonb NOT NULL DEFAULT '[]', service_areas jsonb NOT NULL DEFAULT '[]',
     hours jsonb NOT NULL DEFAULT '{}', socials jsonb NOT NULL DEFAULT '{}',
-    accent text NOT NULL DEFAULT 'navy', seo_title text NOT NULL DEFAULT '', seo_description text NOT NULL DEFAULT '',
+    accent text NOT NULL DEFAULT 'blue', seo_title text NOT NULL DEFAULT '', seo_description text NOT NULL DEFAULT '',
     published boolean NOT NULL DEFAULT false, featured boolean NOT NULL DEFAULT false, published_at timestamptz,
     claim_status text NOT NULL DEFAULT 'unclaimed' CHECK (claim_status IN ('unclaimed','invited','pending','verified','rejected')),
     claim_code text NOT NULL UNIQUE, contact_confirmed_at timestamptz,

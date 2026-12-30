@@ -8,9 +8,9 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /** Sends a plain message. Returns false when email is not set up or the send fails. */
 export async function sendEmail(to: string, subject: string, text: string, replyTo?: string): Promise<boolean> {
   if (!emailReady()) return false
-  const html = `<div style="font:16px/1.6 Arial,sans-serif;color:#10264a;max-width:560px">${text
+  const html = `<div style="font:16px/1.6 Arial,sans-serif;color:#1b2150;max-width:560px">${text
     .split(/\n{2,}/)
-    .map((p) => `<p>${esc(p).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#0b7a75">$1</a>').replace(/\n/g, '<br>')}</p>`)
+    .map((p) => `<p>${esc(p).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#2447e0">$1</a>').replace(/\n/g, '<br>')}</p>`)
     .join('')}</div>`
   try {
     const r = await fetch('https://api.resend.com/emails', {

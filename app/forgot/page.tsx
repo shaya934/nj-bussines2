@@ -9,7 +9,7 @@ export default function Forgot() {
       <h1>Reset your password</h1>
       <ActionForm action={forgotPassword} className="form panel">
         <label>Email<input name="email" type="email" required autoComplete="email" /></label>
-        <button className="btn btn-teal">Email me a reset link</button>
+        <button className="btn btn-main">Email me a reset link</button>
       </ActionForm>
     </div>
   )

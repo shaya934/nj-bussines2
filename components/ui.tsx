@@ -10,6 +10,7 @@ import { Icon } from './icons'
 export function Cover({ b, eager }: { b: Row; eager?: boolean }) {
   return (
     <div className={`cover accent-${b.accent}`}>
+      <span className="awning" aria-hidden />
       {b.cover
         // eslint-disable-next-line @next/next/no-img-element
         ? <img src={'/media/' + b.cover} alt="" loading={eager ? 'eager' : 'lazy'} />
@@ -29,7 +30,7 @@ export function Logo({ b }: { b: Row }) {
 }
 
 export function StatusBadge({ b }: { b: Row }) {
-  if (b.claim_status === 'verified') return <span className="badge badge-teal"><BadgeCheck size={15} aria-hidden /> Owner verified</span>
+  if (b.claim_status === 'verified') return <span className="badge badge-main"><BadgeCheck size={15} aria-hidden /> Owner verified</span>
   if (b.contact_confirmed_at) return <span className="badge"><PhoneCall size={13} aria-hidden /> Contact details confirmed</span>
   return null
 }
@@ -65,7 +66,7 @@ export function SearchBar({ q, place, towns, compact }: { q?: string; place?: st
         <span className="sr">Where?</span>
         <PlaceSelect towns={towns} value={place} />
       </label>
-      <button className="btn btn-teal">Search</button>
+      <button className="btn btn-main">Search</button>
     </form>
   )
 }
@@ -144,7 +145,7 @@ export function MessageForm({ kind, business, button = 'Send message', prompt = 
       <label>Email<input name="email" type="email" required autoComplete="email" /></label>
       <label>Phone <small>optional</small><input name="phone" type="tel" autoComplete="tel" /></label>
       <label>{prompt}<textarea name="body" required rows={4} maxLength={3000} /></label>
-      <button className="btn btn-teal">{button}</button>
+      <button className="btn btn-main">{button}</button>
     </ActionForm>
   )
 }

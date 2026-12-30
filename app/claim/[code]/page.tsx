@@ -19,7 +19,7 @@ export default async function Claim({ params }: { params: Promise<{ code: string
       <div className="narrow section stack">
         <h1>This claim link does not work</h1>
         <p className="lede">It may have been replaced by a newer one, or a character may be missing.</p>
-        <Link className="btn btn-teal" href="/claim">Request a new link</Link>
+        <Link className="btn btn-main" href="/claim">Request a new link</Link>
       </div>
     )
   }
@@ -61,7 +61,7 @@ const Panel = ({ title, children }: { title: string; children: ReactNode }) => <
 function Step({ b, code, user, claim }: { b: Row; code: string; user: Row | null; claim?: Row | null }) {
   if (b.claim_status === 'verified') {
     return user && b.owner_id === user.id
-      ? <Panel title="This page is yours"><Link className="btn btn-teal" href="/dashboard">Go to your dashboard</Link></Panel>
+      ? <Panel title="This page is yours"><Link className="btn btn-main" href="/dashboard">Go to your dashboard</Link></Panel>
       : <Panel title="This listing already has a verified owner"><p>If that is a mistake, <Link href="/contact">contact us</Link>. If it is your account, <Link href="/login">log in</Link>.</p></Panel>
   }
   if (!user) {
@@ -73,7 +73,7 @@ function Step({ b, code, user, claim }: { b: Row; code: string; user: Row | null
           <label>Your name<input name="name" required autoComplete="name" /></label>
           <label>Your email<input name="email" type="email" required autoComplete="email" /></label>
           <label>Password <small>at least 10 characters</small><input name="password" type="password" required minLength={10} autoComplete="new-password" /></label>
-          <button className="btn btn-teal">Create account and continue</button>
+          <button className="btn btn-main">Create account and continue</button>
         </ActionForm>
       </Panel>
     )
@@ -90,7 +90,7 @@ function Step({ b, code, user, claim }: { b: Row; code: string; user: Row | null
         <ActionForm action={verifyClaim} className="form">
           <input type="hidden" name="claim" value={claim.id} />
           <label>6-digit code<input name="pin" required inputMode="numeric" autoComplete="one-time-code" maxLength={7} style={{ maxWidth: 200, fontSize: '1.3rem', letterSpacing: '.15em' }} /></label>
-          <button className="btn btn-teal">Verify and open my dashboard</button>
+          <button className="btn btn-main">Verify and open my dashboard</button>
         </ActionForm>
         <ActionForm action={newCode}>
           <input type="hidden" name="claim" value={claim.id} />
@@ -118,7 +118,7 @@ function Step({ b, code, user, claim }: { b: Row; code: string; user: Row | null
           {methods.map(([v, l], i) => <label className="check" key={v}><input type="radio" name="method" value={v} defaultChecked={i === 0} /> {l}</label>)}
         </fieldset>
         <label className="check"><input type="checkbox" name="authorized" required /> I own this business or am authorized to manage its listing</label>
-        <button className="btn btn-teal">Continue</button>
+        <button className="btn btn-main">Continue</button>
       </ActionForm>
     </Panel>
   )

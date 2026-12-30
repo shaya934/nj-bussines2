@@ -97,7 +97,7 @@ async function Grow({ id }: { id: number }) {
           <label>Best phone number <small>optional</small><input name="phone" type="tel" autoComplete="tel" /></label>
           <label>Good times to talk <small>optional</small><input name="body" maxLength={500} /></label>
         </div>
-        <button className="btn btn-teal">Request a free consultation</button>
+        <button className="btn btn-main">Request a free consultation</button>
       </ActionForm>
       <p className="muted">These services are optional. Your listing stays free whether or not you use them.</p>
     </>
@@ -112,7 +112,7 @@ function Help({ id }: { id: number }) {
         <ActionForm action={contactSupport} className="form" clear>
           <input type="hidden" name="id" value={id} />
           <label>How can we help?<textarea name="body" rows={5} required maxLength={3000} /></label>
-          <button className="btn btn-teal">Send</button>
+          <button className="btn btn-main">Send</button>
         </ActionForm>
       </section>
       <section className="panel">

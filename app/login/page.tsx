@@ -20,7 +20,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
         {next && <input type="hidden" name="next" value={next} />}
         <label>Email<input name="email" type="email" required autoComplete="username" /></label>
         <label>Password<input name="password" type="password" required autoComplete="current-password" /></label>
-        <button className="btn btn-teal">Log in</button>
+        <button className="btn btn-main">Log in</button>
       </ActionForm>
       <p><Link href="/forgot">Forgot your password?</Link></p>
       <p className="muted">New here? Accounts are created when you <Link href="/claim">claim your business</Link>.</p>

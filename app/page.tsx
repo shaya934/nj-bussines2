@@ -11,22 +11,29 @@ export default async function Home() {
   const [towns, counties, categories, featured, recent] = await Promise.all([
     getTowns(), getCounties(), getCategories(),
     q(`${SELECT_BUSINESS} WHERE b.published AND b.featured ORDER BY b.published_at DESC LIMIT 6`),
-    q(`${SELECT_BUSINESS} WHERE b.published ORDER BY b.published_at DESC LIMIT 6`),
+    q(`${SELECT_BUSINESS} WHERE b.published ORDER BY b.published_at DESC LIMIT 12`),
   ])
   const popular = [...categories].sort((a, b) => b.n - a.n || a.position - b.position).slice(0, 12)
   const busyTowns = towns.filter((t) => t.n > 0).sort((a, b) => b.n - a.n).slice(0, 18)
+  const newest = recent.filter((b) => !b.featured).slice(0, 6)
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL, potentialAction: { '@type': 'SearchAction', target: `${SITE_URL}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' } }} />
       <section className="hero">
         <div className="wrap">
-          <div>
-            <h1>Discover Local Businesses Across New Jersey</h1>
-            <p>Explore New Jersey&rsquo;s business community. Find local professionals, discover services, and connect directly with businesses in your area.</p>
-            <SearchBar towns={towns} />
-          </div>
-          <CountyMap counties={counties} />
+          <h1>Discover Local Businesses Across New Jersey</h1>
+          <p>Explore New Jersey&rsquo;s business community. Find local professionals, discover services, and connect directly with businesses in your area.</p>
+          <SearchBar towns={towns} />
         </div>
+        <nav className="street" aria-label="Popular categories">
+          {popular.slice(0, 6).map((c) => (
+            <Link key={c.id} className="shop" href={'/category/' + c.slug}>
+              <span className="shop-sign">{c.name}</span>
+              <span className="awning" aria-hidden />
+              <span className="shop-front" aria-hidden><span className="shop-window"><Icon name={c.icon} size={44} /></span><span className="shop-door" /></span>
+            </Link>
+          ))}
+        </nav>
       </section>
 
       {featured.length > 0 && (
@@ -36,30 +43,35 @@ export default async function Home() {
         </section>
       )}
 
-      <section className={featured.length ? 'section tint' : 'section'}>
+      <section className="section">
         <div className="wrap">
-          <div className="spread"><h2>Popular categories</h2><Link href="/categories">All categories</Link></div>
+          <div className="spread"><h2>Browse by category</h2><Link href="/categories">All categories</Link></div>
           <div className="cat-grid">
-            {popular.map((c) => <Link key={c.id} className="cat" href={'/category/' + c.slug}><Icon name={c.icon} size={22} />{c.name}{c.n > 0 && <small>{c.n}</small>}</Link>)}
+            {popular.slice(6).concat(popular.slice(0, 6)).map((c) => <Link key={c.id} className="cat" href={'/category/' + c.slug}><Icon name={c.icon} size={22} />{c.name}{c.n > 0 && <small>{c.n}</small>}</Link>)}
           </div>
         </div>
       </section>
 
-      {recent.length > 0 && (
+      {newest.length > 0 && (
         <section className="section wrap">
           <div className="spread"><h2>Recently added</h2><Link href="/search">All businesses</Link></div>
-          <div className="grid">{recent.map((b) => <BusinessCard key={b.id} b={b} />)}</div>
+          <div className="grid">{newest.map((b) => <BusinessCard key={b.id} b={b} />)}</div>
         </section>
       )}
 
-      {busyTowns.length > 0 && (
-        <section className="wrap" style={{ paddingBottom: 60 }}>
-          <div className="spread"><h2>Browse by town</h2><Link href="/new-jersey">All towns and counties</Link></div>
-          <div className="town-links">{busyTowns.map((t) => <Link key={t.id} href={'/new-jersey/' + t.slug}>{t.name} <b>{t.n}</b></Link>)}</div>
-        </section>
-      )}
+      <section className="section sky">
+        <div className="wrap near">
+          <div>
+            <h2>Find what&rsquo;s near you</h2>
+            <p className="lede" style={{ marginTop: 12 }}>Pick your county to see the businesses and towns in it.</p>
+            {busyTowns.length > 0 && <div className="town-links">{busyTowns.map((t) => <Link key={t.id} href={'/new-jersey/' + t.slug}>{t.name} <b>{t.n}</b></Link>)}</div>}
+            <Link className="btn btn-line" style={{ marginTop: 22 }} href="/new-jersey">See all towns</Link>
+          </div>
+          <CountyMap counties={counties} />
+        </div>
+      </section>
 
-      <section className="section tint">
+      <section className="section">
         <div className="wrap benefits">
           <div>
             <h2>What a free listing gives a business</h2>
@@ -81,7 +93,7 @@ export default async function Home() {
             <p>We&rsquo;ve created a directory to help New Jersey businesses improve their online visibility and connect with local customers.</p>
             <p>If your business has been listed, claim your complimentary profile to confirm your information and manage your business page.</p>
           </div>
-          <Link className="btn btn-teal" href="/claim">Claim Your Business</Link>
+          <Link className="btn btn-main" href="/claim">Claim Your Business</Link>
         </div>
       </section>
     </>

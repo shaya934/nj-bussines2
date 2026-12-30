@@ -25,7 +25,7 @@ export default async function EditBusiness({ params, searchParams }: { params: P
         <div>
           <p className="muted"><Link href="/admin/businesses">Businesses</Link></p>
           <h1>{b.name}</h1>
-          <div className="row" style={{ marginTop: 10 }}><span className={b.published ? 'badge badge-teal' : 'badge'}>{b.published ? 'Published' : 'Draft'}</span><ClaimBadge s={b.claim_status} /></div>
+          <div className="row" style={{ marginTop: 10 }}><span className={b.published ? 'badge badge-main' : 'badge'}>{b.published ? 'Published' : 'Draft'}</span><ClaimBadge s={b.claim_status} /></div>
         </div>
         <Link className="btn btn-line" href={'/business/' + b.slug} target="_blank">{b.published ? 'View page' : 'Preview page'} <ExternalLink size={16} aria-hidden /></Link>
       </div>
@@ -69,7 +69,7 @@ async function Outreach({ b }: { b: Row }) {
             <label>Follow up on<input name="follow_up" type="date" defaultValue={b.follow_up ?? ''} /></label>
           </div>
           <label className="check"><input type="checkbox" name="confirmed" defaultChecked={!!b.contact_confirmed_at} /> The business confirmed its contact details with us. This shows a &ldquo;Contact details confirmed&rdquo; label, not &ldquo;Owner verified&rdquo;.</label>
-          <button className="btn btn-teal">Save</button>
+          <button className="btn btn-main">Save</button>
         </ActionForm>
         {interests.length > 0 && <p><strong>Interested in:</strong> {interests.map((i) => SERVICES.find((s) => s.key === i.service)?.name).join(', ')}</p>}
         <p className="muted">Listing address</p>
@@ -100,8 +100,8 @@ async function Outreach({ b }: { b: Row }) {
             <label>Subject<input name="subject" defaultValue={msg.subject} key={'s' + b.claim_code} /></label>
             <label>Message<textarea name="body" rows={12} defaultValue={msg.email} key={'m' + b.claim_code} /></label>
             <div className="row">
-              {emailReady() && b.email && <button className="btn btn-teal" name="intent" value="email" data-confirm={`Send this invitation to ${b.email}?`}>Send email</button>}
-              {b.email && !emailReady() && <a className="btn btn-teal" href={`mailto:${b.email}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(msg.email + '\n\n' + msg.footer)}`}>Open in my email app</a>}
+              {emailReady() && b.email && <button className="btn btn-main" name="intent" value="email" data-confirm={`Send this invitation to ${b.email}?`}>Send email</button>}
+              {b.email && !emailReady() && <a className="btn btn-main" href={`mailto:${b.email}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(msg.email + '\n\n' + msg.footer)}`}>Open in my email app</a>}
               <button className="btn btn-line" name="intent" value="mark">I sent it myself</button>
             </div>
           </ActionForm>

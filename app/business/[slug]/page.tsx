@@ -76,12 +76,12 @@ export default async function BusinessPage({ params }: P) {
             <div className="row">
               {b.categories.map((c: Row) => <Link key={c.slug} href={'/category/' + c.slug}>{c.name}</Link>)}
               <StatusBadge b={b} />
-              {open !== null && <span className={open ? 'badge badge-teal' : 'badge'}><Clock size={13} aria-hidden /> {open ? 'Open now' : 'Closed now'}</span>}
+              {open !== null && <span className={open ? 'badge badge-main' : 'badge'}><Clock size={13} aria-hidden /> {open ? 'Open now' : 'Closed now'}</span>}
             </div>
           </div>
           <div className="row">
-            {b.phone && <TrackLink id={b.id} event="phone" className="btn btn-teal" href={telHref(b.phone)}><Phone size={17} aria-hidden /> Call</TrackLink>}
-            <a className={b.phone ? 'btn btn-line' : 'btn btn-teal'} href="#contact"><Mail size={17} aria-hidden /> Contact</a>
+            {b.phone && <TrackLink id={b.id} event="phone" className="btn btn-main" href={telHref(b.phone)}><Phone size={17} aria-hidden /> Call</TrackLink>}
+            <a className={b.phone ? 'btn btn-line' : 'btn btn-main'} href="#contact"><Mail size={17} aria-hidden /> Contact</a>
             {b.town && <TrackLink id={b.id} event="directions" className="btn btn-line" href={directions} target="_blank" rel="noopener"><Navigation size={17} aria-hidden /> Directions</TrackLink>}
           </div>
         </header>

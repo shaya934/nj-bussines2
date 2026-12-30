@@ -25,7 +25,7 @@ export default async function ClaimStart({ searchParams }: P) {
         <p>Open the link we sent you, or enter the code at the end of it.</p>
         <form className="form" action="/claim">
           <label>Claim code<input name="code" required autoCapitalize="characters" autoComplete="off" /></label>
-          <button className="btn btn-teal">Continue</button>
+          <button className="btn btn-main">Continue</button>
         </form>
       </section>
       <section className="panel">

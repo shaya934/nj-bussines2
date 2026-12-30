@@ -22,7 +22,7 @@ export default async function Overview() {
   ]
   return (
     <>
-      <div className="spread"><h1>Overview</h1><Link className="btn btn-teal" href="/admin/businesses/new">Add new business</Link></div>
+      <div className="spread"><h1>Overview</h1><Link className="btn btn-main" href="/admin/businesses/new">Add new business</Link></div>
       {!emailReady() && <p className="note">Email sending is off. Copy invitations to send them yourself, and verify claims by phone or manual review. The README explains how to turn it on.</p>}
       <div className="stats">
         {tiles.map(([l, v, h]) => <Link className="stat" key={l} href={h}><b>{v}</b>{l}</Link>)}

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import '@fontsource-variable/instrument-sans'
+import '@fontsource-variable/figtree'
+import '@fontsource-variable/gabarito'
 import './globals.css'
 import { MobileNav, NavLink } from '@/components/client'
 import { getUser } from '@/lib/auth'
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE_NAME, type: 'website', locale: 'en_US', images: ['/og/_site'] },
   twitter: { card: 'summary_large_image' },
 }
-export const viewport: Viewport = { themeColor: '#10264a', colorScheme: 'light' }
+export const viewport: Viewport = { themeColor: '#ffd43b', colorScheme: 'light' }
 
 export default async function Root({ children }: { children: ReactNode }) {
   const user = await getUser()
